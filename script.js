@@ -5,10 +5,14 @@ buttons.forEach(btn => {
 
     let answer = this.parentElement.nextElementSibling;
 
-    // toggle answer
-    answer.classList.toggle("show");
+    if (answer.style.maxHeight) {
+      answer.style.maxHeight = null;
+      answer.classList.remove("show");
+    } else {
+      answer.classList.add("show");
+      answer.style.maxHeight = answer.scrollHeight + "px";
+    }
 
-    // rotate button
     this.classList.toggle("active");
 
   });
