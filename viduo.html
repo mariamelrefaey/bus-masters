@@ -47,11 +47,12 @@
 }
 
 /* 5. تنسيق الفيديو ليغطي الحاوية بالكامل دون تمطيط */
-.bg-video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* أهم خاصية: تجعل الفيديو يملأ المساحة مع الحفاظ على أبعاده */
-}
+        .bg-video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000;
+        }
 
         /* حركة الـ Animation */
         @keyframes fadeIn {

@@ -1,5 +1,5 @@
 
-     head{ margin: 0;
+     *{ margin: 0;
       padding: 0;
       box-sizing: border-box;
       font-family: 'Segoe UI', sans-serif;}
@@ -183,3 +183,127 @@ body {
       font-size: 13px;
       padding: 20px;
     }
+/* ===========================
+   Mobile Responsive + UI
+=========================== */
+
+.welcome-title {
+    position: relative;
+}
+
+    .welcome-title::after {
+        content: "";
+        display: block;
+        width: 80px;
+        height: 4px;
+        background: #f0c040;
+        margin: 15px auto 0;
+        border-radius: 20px;
+    }
+
+.card {
+    border-radius: 22px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.18);
+    transition: .3s;
+}
+
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 22px 45px rgba(0,0,0,.28);
+    }
+
+.card-icon {
+    border-radius: 18px;
+}
+
+.card-link {
+    margin-top: 12px;
+}
+
+.card {
+    animation: pop .8s ease;
+}
+
+@keyframes pop {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width:768px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    header {
+        padding: 18px;
+    }
+
+    .logo-section {
+        gap: 12px;
+        align-items: center;
+    }
+
+    .logo-icon {
+        width: 70px;
+        height: 70px;
+        flex-shrink: 0;
+    }
+
+    .logo-text {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .welcome-title {
+        font-size: 34px;
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    main {
+        padding: 15px 35px 18px;
+    }
+
+    .cards {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .card {
+        width: 95%;
+        max-width: 430px;
+        padding: 32px 26px;
+    }
+
+        .card h3 {
+            font-size: 24px;
+        }
+
+        .card p {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+    .card-link {
+        font-size: 16px;
+    }
+
+    footer {
+        font-size: 12px;
+        padding: 35px;
+    }
+
+        footer pre {
+            white-space: pre-wrap;
+        }
+}
