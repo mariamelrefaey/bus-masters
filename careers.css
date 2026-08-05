@@ -1,0 +1,228 @@
+/* اسم الملف: page6.css 
+   تنسيق صفحة المسارات المهنية 
+*/
+
+* {              /* تنسيق عام: ضبط الخط والمسافات لكل الصفحة */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;   /* الخط الذي تم استدعاؤه من جوجل */
+}
+
+/* الخلفية الزرقاء الكبيرة (تدرج لوني) */
+.main-section {
+    min-height: 100vh;
+    background: radial-gradient(circle at center, #001d3d 0%, #000814 100%);
+    color: white;
+    padding: 60px 20px;
+    direction: rtl;    /* لجعل النص من اليمين لليسار */
+}
+
+/* الحاوية المركزية للمحتوى */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* تنسيق العنوان الرئيسي */
+.page-title {
+    color: #ffffff;
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+/* الخط الذهبي تحت العنوان */
+.page-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: #D4AF37;
+    margin: 15px auto;
+    border-radius: 10px;
+}
+  
+.main-intro {
+    text-align: center;
+    color: #f8f9fa;
+    margin-bottom: 50px;
+    font-size: 1.1rem;
+    opacity: 0.9;
+} 
+
+/* توزيع الكروت بشكل شبكي متجاوب */
+.cards-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* تصميم الكارت (تأثير زجاجي ببرواز ذهبي) */
+.career-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(10px);
+}             
+
+/* تأثيرات حركة الماوس على الكارت */
+.career-card:hover {
+    border-color: #D4AF37;
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    background: rgba(255, 255, 255, 0.07);
+} 
+
+.career-card h3 {
+    color: #ffffff;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    border-right: 5px solid #D4AF37;
+    padding-right: 15px;
+}
+
+/* تنسيق قائمة الوظائف */
+.jops-list {
+    list-style: none; /* إزالة النقط الافتراضية */
+}
+
+.jops-list li {
+    background: rgba(212, 175, 55, 0.05);
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #f1f1f1;
+}  
+
+/* الكلمات الهامة باللون الذهبي */
+.jops-list li strong {
+    color: #D4AF37;
+    font-weight: 700;
+}               
+
+/* الملاحظة الختامية في أسفل الصفحة */
+.final-note {
+    margin-top: 60px;
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    color: #bdc3c7;
+    font-style: italic;
+}
+
+/* تنسيق العناوين الإنجليزية الصغيرة داخل الكروت */
+.eng-title {
+    display: block;
+    color: #D4AF37;
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+/* ========== لوحة المعلومات الجانبية (Side Panel) ========== */
+.side-panel {
+    height: 100%;
+    width: 0; /* مخفية في البداية */
+    position: fixed;
+    z-index: 2000; /* عشان تظهر فوق كل حاجة */
+    top: 0;
+    right: 0;
+    background: rgba(0, 8, 20, 0.95); /* درجة الكحلي الغامق من كودك */
+    backdrop-filter: blur(15px); /* تأثير الزجاج */
+    border-left: 2px solid #D4AF37; /* برواز ذهبي من الجنب */
+    overflow-x: hidden;
+    transition: 0.5s cubic-bezier(0.77, 0, 0.175, 1); /* حركة انسيابية */
+    padding-top: 60px;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8);
+}
+
+.side-panel-content {
+    padding: 30px;
+    color: white;
+    text-align: right;
+}
+
+.side-panel-content h2 {
+    color: #D4AF37;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    padding-bottom: 10px;
+}
+
+/* زر الإغلاق */
+.side-panel .close-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 35px;
+    color: #D4AF37;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.side-panel .close-btn:hover {
+    color: white;
+    transform: rotate(90deg);
+}
+
+/* طبقة تغطية خلفية لما اللوحة تفتح */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1999;
+}
+/* ========== زر الرجوع ========== */
+.btn-back-wrapper {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.btn-back {
+    display: inline-block;
+    padding: 14px 35px;
+    background: linear-gradient(45deg, #e6b422, #c9971a);
+    color: #0a0e1a;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    transition: all 0.4s ease;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+    .btn-back::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -70%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        transform: skewX(-20deg);
+        transition: left 0.7s ease;
+    }
+
+    .btn-back:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 10px 30px rgba(240, 192, 64, 0.3), 0 0 0 4px rgba(240, 192, 64, 0.1);
+        background: linear-gradient(45deg, #f0c040, #d4aa30);
+    }
+
+        .btn-back:hover::before {
+            left: 120%;
+        }
+        

@@ -1,0 +1,324 @@
+/* === إعدادات عامة === */
+body {
+    margin: 0;
+    font-family: 'Cairo', 'Segoe UI', Arial, sans-serif;
+    direction: rtl;
+    background: #142a57;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 50px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ========== طبقات الخلفية (مسارات + نقاط) ========== */
+.bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.bg-gradient {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 20%, rgba(15, 35, 75, 0.9) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(8, 25, 55, 0.85) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 50%, #051c4a 0%, #02143f 100%);
+    z-index: 0;
+}
+
+.circuit-lines {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.25;
+}
+
+.circuit-lines svg {
+    width: 100%;
+    height: 100%;
+}
+
+.data-dots {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.6;
+}
+
+.dot {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #4dc9f6;
+    border-radius: 50%;
+    box-shadow: 0 0 10px 3px rgba(77, 201, 246, 0.7);
+    animation: floatDot 8s infinite ease-in-out;
+}
+
+.dot:nth-child(1) { top: 8%; left: 12%; animation-delay: 0s; animation-duration: 7s; }
+.dot:nth-child(2) { top: 18%; left: 78%; animation-delay: 1.5s; animation-duration: 9s; }
+.dot:nth-child(3) { top: 35%; left: 25%; animation-delay: 3s; animation-duration: 8.5s; }
+.dot:nth-child(4) { top: 55%; left: 70%; animation-delay: 0.8s; animation-duration: 10s; }
+.dot:nth-child(5) { top: 72%; left: 15%; animation-delay: 2.2s; animation-duration: 7.5s; }
+.dot:nth-child(6) { top: 85%; left: 55%; animation-delay: 4s; animation-duration: 9.5s; }
+.dot:nth-child(7) { top: 25%; left: 50%; animation-delay: 5s; animation-duration: 8s; }
+.dot:nth-child(8) { top: 60%; left: 38%; animation-delay: 1s; animation-duration: 11s; }
+.dot:nth-child(9) { top: 10%; left: 45%; animation-delay: 3.5s; animation-duration: 7.8s; }
+.dot:nth-child(10) { top: 90%; left: 82%; animation-delay: 2.8s; animation-duration: 9.2s; }
+.dot:nth-child(11) { top: 42%; left: 8%; animation-delay: 6s; animation-duration: 10.5s; }
+.dot:nth-child(12) { top: 50%; left: 90%; animation-delay: 1.8s; animation-duration: 8.8s; }
+
+@keyframes floatDot {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+    25% { transform: translate(30px, -20px) scale(1.5); opacity: 1; }
+    50% { transform: translate(-15px, -35px) scale(0.8); opacity: 0.6; }
+    75% { transform: translate(-25px, 10px) scale(1.2); opacity: 0.85; }
+}
+
+.grid-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.04;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.6) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.6) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+/* ========== المحتوى الرئيسي ========== */
+.main-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 900px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* === الهيدر === */
+.header {
+    text-align: center;
+    padding: 40px 20px 20px;
+    position: relative;
+    width: 100%;
+}
+
+.main-title {
+    margin: 0;
+    font-size: 3.2rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #f0c040;
+    text-shadow: 0 0 30px rgba(240, 192, 64, 0.5), 0 0 10px rgba(240, 192, 64, 0.8);
+    animation: titleGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    from { text-shadow: 0 0 25px rgba(240, 192, 64, 0.4), 0 0 8px rgba(240, 192, 64, 0.7); }
+    to { text-shadow: 0 0 45px rgba(240, 192, 64, 0.7), 0 0 15px rgba(240, 192, 64, 1); }
+}
+
+.divider {
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(to right, transparent, #f0c040, transparent);
+    border-radius: 2px;
+    margin: 20px auto 0;
+    box-shadow: 0 0 20px rgba(240, 192, 64, 0.7);
+    position: relative;
+}
+
+.divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    background: #f0c040;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 20px #f0c040;
+    animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.8); opacity: 0.5; }
+}
+
+/* ========== إطار المحتوى الاحترافي ========== */
+.vision-frame {
+    width: 100%;
+    margin: 30px 0;
+    background: rgba(13, 26, 51, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(240, 192, 64, 0.3);
+    border-radius: 28px;
+    padding: 10px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6), 0 0 30px rgba(240, 192, 64, 0.1);
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.vision-frame::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+    transition: left 0.8s ease;
+}
+
+.vision-frame:hover::before {
+    left: 100%;
+}
+
+.vision-inner {
+    background: rgba(8, 20, 40, 0.8);
+    border-radius: 22px;
+    padding: 40px 35px;
+    color: #e0e5f0;
+    border: 1px solid rgba(240, 192, 64, 0.15);
+}
+
+.vision-section {
+    margin-bottom: 35px;
+}
+
+.vision-section:last-child {
+    margin-bottom: 0;
+}
+
+.vision-section h2 {
+    color: #f0c040;
+    font-size: 1.6rem;
+    margin: 0 0 15px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.vision-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 60px;
+    height: 3px;
+    background: #f0c040;
+    border-radius: 3px;
+    box-shadow: 0 0 8px rgba(240, 192, 64, 0.5);
+}
+
+.vision-section p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: #ccd6e8;
+    margin: 12px 0;
+    text-align: justify;
+}
+
+.vision-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.vision-section ul li {
+    position: relative;
+    padding-right: 30px;
+    margin-bottom: 14px;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #ccd6e8;
+}
+
+.vision-section ul li::before {
+    content: "▹";
+    position: absolute;
+    right: 0;
+    color: #f0c040;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* ========== زر الرجوع ========== */
+.btn-back-wrapper {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.btn-back {
+    display: inline-block;
+    padding: 14px 35px;
+    background: linear-gradient(45deg, #e6b422, #c9971a);
+    color: #0a0e1a;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    transition: all 0.4s ease;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-back::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -70%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.7s ease;
+}
+
+.btn-back:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 30px rgba(240, 192, 64, 0.3), 0 0 0 4px rgba(240, 192, 64, 0.1);
+    background: linear-gradient(45deg, #f0c040, #d4aa30);
+}
+
+.btn-back:hover::before {
+    left: 120%;
+}
+
+/* ========== تحسينات للموبايل ========== */
+@media (max-width: 700px) {
+    .main-title {
+        font-size: 2.3rem;
+    }
+    .vision-inner {
+        padding: 25px 20px;
+    }
+    .vision-section h2 {
+        font-size: 1.3rem;
+    }
+    .vision-section p,
+    .vision-section ul li {
+        font-size: 0.95rem;
+    }
+    .btn-back {
+        padding: 12px 25px;
+        font-size: 0.95rem;
+    }
+}

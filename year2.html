@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>first-year</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+    background-color: #031231; 
+            color: white;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        /* تثبيت خلفية الأزهر الشريف ورا الموقع */
+        .bg-azhar {
+            position: fixed;
+            inset: 0;
+            z-index: -20;
+            background-image: url('azher.jpg');
+            /* اسم الصورة اللي حفظتيه */
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+            /* وضوح الصورة */
+        }
+
+        /* طبقة تدرج لوني عشان الكلام يبان بوضوح */
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -10;
+            background: linear-gradient(to bottom, rgba(8, 9, 21, 0.4), #080915 90%);
+        }
+
+        /* تثبيت خلفية الأزهر الشريف ورا الموقع */
+        /* تثبيت خلفية الأزهر الشريف ورا الموقع */
+        .bg-azhar {
+            position: fixed;
+            inset: 0;
+            z-index: -20;
+            /* جربي السطر ده بالتحديد - لو الصورة بجودة عالية خليها 0.5 */
+            background: url('azher.jpg') no-repeat center center fixed;
+            background-size: cover;
+            opacity: 0.05;
+            /* رفعنا الشفافية عشان تبان غصب عنها */
+        }
+
+        /* طبقة تدرج لوني خفيفة جداً عشان متغطيش على الصورة */
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -10;
+            /* خليناها شفافة أكتر من فوق */
+            background: linear-gradient(to bottom, rgba(8, 9, 21, 0.2), #080915 100%);
+        }
+
+        /* العنوان - Minimal Frame */
+        .minimal-frame {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 2.5rem 4rem;
+            display: inline-block;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif !important;
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            letter-spacing: 0.1em;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        /* أزرار الترمات وحل مشكلة الخط اللي مكنش بينقل */
+        .term-btn {
+            padding: 12px 30px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #9ca3af;
+            transition: 0.3s;
+        }
+
+        .tab-active {
+            background: rgba(99, 102, 241, 0.2);
+            color: white !important;
+            border-bottom: 4px solid #6366f1;
+            box-shadow: 0 10px 20px -10px #6366f1;
+        }
+
+        /* شكل الكروت والقوائم */
+        .glow-card {
+            background: rgba(23, 25, 48, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: 0.3s;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0, 1, 0, 1);
+        }
+
+        .accordion-content.open {
+            max-height: 2000px;
+            transition: all 0.8s ease-in-out;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* الخط الكلاسيكي للعنوان */
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            letter-spacing: 0.15em;
+            font-weight: 700;
+            /* توهج خفيف يخلي الكلمة تنطق */
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            margin-top: 10px;
+        }
+
+        /* حركة بسيطة للدوائر الصغيرة تخلي الموقع حيوي */
+        @keyframes pulse-dot {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.5);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .rounded-full {
+            animation: pulse-dot 2s infinite ease-in-out;
+        }
+        /* ========== زر الرجوع ========== */
+        .btn-back-wrapper {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 14px 35px;
+            background: linear-gradient(45deg, #e6b422, #c9971a);
+            color: #0a0e1a;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+            .btn-back::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -70%;
+                width: 50%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+                transform: skewX(-20deg);
+                transition: left 0.7s ease;
+            }
+
+            .btn-back:hover {
+                transform: translateY(-3px) scale(1.05);
+                box-shadow: 0 10px 30px rgba(240, 192, 64, 0.3), 0 0 0 4px rgba(240, 192, 64, 0.1);
+                background: linear-gradient(45deg, #f0c040, #d4aa30);
+            }
+
+                .btn-back:hover::before {
+                    left: 120%;
+                }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-azhar"></div>
+    <div class="bg-overlay"></div>
+
+    <div class="max-w-5xl mx-auto px-6 py-16 relative z-10">
+
+        <header class="text-center mb-16 relative">
+            <div class="flex items-center justify-center gap-4 mb-2">
+                <div class="h-[1px] w-24 bg-blue-500/50 relative">
+                    <div class="absolute -left-1 -top-[3px] w-2 h-2 rounded-full bg-blue-500"></div>
+                </div>
+
+                <div class="flex flex-col items-center">
+                    <span class="text-blue-400 text-2xl mb-1">📖</span>
+                    <span class="text-[10px] tracking-[0.3em] text-blue-300 font-bold uppercase">
+                        Computers &
+                        AI
+                    </span>
+                </div>
+
+                <div class="h-[1px] w-24 bg-blue-500/50 relative">
+                    <div class="absolute -right-1 -top-[3px] w-2 h-2 rounded-full bg-blue-500"></div>
+                </div>
+            </div>
+
+            <h1 class="main-title text-white uppercase">Your Guide To Materials</h1>
+
+            <p class="text-blue-400 tracking-[0.5em] text-[12px] font-bold mt-4 uppercase opacity-80">
+                Learn • Discover • Grow
+            </p>
+        </header>
+
+        <div class="flex justify-center gap-6 mb-12">
+            <button id="btn1" onclick="switchTerm(1)" class="term-btn tab-active">First Term</button>
+            <button id="btn2" onclick="switchTerm(2)" class="term-btn">Second Term</button>
+        </div>
+
+        <!-- Card Container -->
+     <div id="term1-content">
+            <div class="max-w-4xl mx-auto px-4 space-y-6">
+                <!--programing-->
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('cpp')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-indigo-500 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">DATA STRUCTURES</h2>
+                                <p class="text-indigo-400 text-xs font-medium tracking-[0.2em] uppercase">
+                                    EFFICIENT DATA ORGANIZATION
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-cpp"
+                              class="text-indigo-500 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="cpp" class="accordion-content">
+                        <div class="p-10 border-t border-white/5 bg-white/[0.01] text-center">
+
+                            <h3 class="text-indigo-300 text-2xl font-bold tracking-wider mb-4 uppercase">
+                                Coming Soon
+                            </h3>
+
+                            <p class="text-gray-300 text-sm leading-7 max-w-lg mx-auto">
+                                 This course has not been studied yet
+                Details will be added after completing the semester
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!--COMPUTING FUNDAMENTALS-->
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('fundamentals')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-cyan-500 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">COMPUTER NETWORKS</h2>
+                                <p class="text-cyan-400 text-xs font-medium tracking-[0.2em] uppercase">
+                                    COMMUNICATION & NETWORK PROTOCOLS
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-fundamentals"
+                              class="text-cyan-500 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="fundamentals" class="accordion-content">
+                        <div class="p-10 border-t border-white/5 bg-white/[0.01] text-center">
+
+                            <h3 class="text-cyan-300 text-2xl font-bold tracking-wider mb-4 uppercase">
+                                Coming Soon
+                            </h3>
+
+                            <p class="text-gray-300 text-sm leading-7 max-w-lg mx-auto">
+                                This course has not been studied yet
+                Details will be added after completing the semester
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!--DISCRETE-->
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('discrete')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-violet-500 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">ALGORITHMS ANALYSIS</h2>
+                                <p class="text-violet-400 text-xs font-medium tracking-[0.2em] uppercase">
+                                    PROBLEM SOLVING & OPTIMIZATION
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-discrete"
+                              class="text-violet-500 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="discrete" class="accordion-content">
+                        <div class="p-10 border-t border-white/5 bg-white/[0.01] text-center">
+
+                            <h3 class="text-violet-300 text-2xl font-bold tracking-wider mb-4 uppercase">
+                                Coming Soon
+                            </h3>
+
+                            <p class="text-gray-300 text-sm leading-7 max-w-lg mx-auto">
+                                 This course has not been studied yet
+                Details will be added after completing the semester
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!--E-->
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('english')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-amber-500 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">HUMAN RIGHTS</h2>
+                                <p class="text-amber-400 text-xs font-medium tracking-[0.2em] uppercase">
+                                    ETHICS & SOCIAL RESPONSIBILITY
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-english"
+                              class="text-amber-500 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="english" class="accordion-content">
+                        <div class="p-10 border-t border-white/5 bg-white/[0.01] text-center">
+
+                            <h3 class="text-amber-300 text-2xl font-bold tracking-wider mb-4 uppercase">
+                                Coming Soon
+                            </h3>
+
+                            <p class="text-gray-300 text-sm leading-7 max-w-lg mx-auto">
+                                This course has not been studied yet
+                Details will be added after completing the semester
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!--FIGH-->
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('fiqh')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-emerald-500 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">LINEAR ALGEBRA</h2>
+                                <p class="text-emerald-400 text-xs font-medium tracking-[0.2em] uppercase">
+                                    MATRICES, VECTORS & TRANSFORMATIONS
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-fiqh"
+                              class="text-emerald-500 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="fiqh" class="accordion-content">
+                        <div class="p-10 border-t border-white/5 bg-white/[0.01] text-center">
+
+                            <h3 class="text-emerald-300 text-2xl font-bold tracking-wider mb-4 uppercase">
+                                Coming Soon
+                            </h3>
+
+                            <p class="text-gray-300 text-sm leading-7 max-w-lg mx-auto">
+                                This course has not been studied yet
+                Details will be added after completing the semester
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!--social-skills-->
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('social-skills')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-pink-500 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">ENGLISH</h2>
+                                <p class="text-pink-400 text-xs font-medium tracking-[0.2em] uppercase">
+                                    ACADEMIC COMMUNICATION
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-social-skills"
+                              class="text-pink-500 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="social-skills" class="accordion-content">
+                        <div class="p-10 border-t border-white/5 bg-white/[0.01] text-center">
+
+                            <h3 class="text-pink-300 text-2xl font-bold tracking-wider mb-4 uppercase">
+                                Coming Soon
+                            </h3>
+
+                            <p class="text-gray-300 text-sm leading-7 max-w-lg mx-auto">
+                                This course has not been studied yet
+                Details will be added after completing the semester
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!--physics-->
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('physics')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-blue-400 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">BIOGRAPHY OF THE PROPHET AND HISTORY OF THE CALIPHS</h2>
+                                <p class="text-blue-300 text-xs font-medium tracking-[0.2em] uppercase">
+                                    ISLAMIC HISTORY & LEADERSHIP
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-physics"
+                              class="text-blue-400 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="physics" class="accordion-content">
+                        <div class="p-10 border-t border-white/5 bg-white/[0.01] text-center">
+
+                            <h3 class="text-blue-300 text-2xl font-bold tracking-wider mb-4 uppercase">
+                                Coming Soon
+                            </h3>
+
+                            <p class="text-gray-300 text-sm leading-7 max-w-lg mx-auto">
+                                This course has not been studied yet
+                Details will be added after completing the semester
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+        <div id="term2-content" class="hidden">
+            <div class="max-w-4xl mx-auto px-4 space-y-6">
+
+             <!--INTRODUCTION TO ARTIFICIAL INTELLIGENCE-->
+<div class="glow-card overflow-hidden">
+    <button onclick="toggleCard('ai-y2')"
+            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+        <div class="flex items-center gap-6">
+            <div class="w-1 bg-orange-600 h-10 rounded-full"></div>
+            <div class="text-left">
+                <h2 class="text-2xl font-bold tracking-wide uppercase">INTRODUCTION TO ARTIFICIAL INTELLIGENCE</h2>
+                <p class="text-orange-400 text-xs font-medium tracking-[0.2em] uppercase">
+                    INTELLIGENT SYSTEMS & MACHINE LEARNING
+                </p>
+            </div>
+        </div>
+        <span id="icon-ai-y2"
+              class="text-orange-500 transition-transform duration-300 text-sm tracking-widest">
+            DETAILS
+            ↓
+        </span>
+    </button>
+
+    <div id="ai-y2" class="accordion-content">
+        <div class="p-10 border-t border-white/5 bg-white/[0.01] text-center">
+
+            <h3 class="text-orange-300 text-2xl font-bold tracking-wider mb-4 uppercase">
+                Coming Soon
+            </h3>
+
+            <p class="text-gray-300 text-sm leading-7 max-w-lg mx-auto">
+                This course has not been studied yet
+                Details will be added after completing the semester
+            </p>
+
+        </div>
+    </div>
+</div>
+
+<!--DATABASE SYSTEMS-->
+<div class="glow-card overflow-hidden mb-6">
+    <button onclick="toggleCard('database-y2')"
+        class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+
+        <div class="flex items-center gap-6">
+            <div class="w-1 bg-purple-500 h-10 rounded-full"></div>
+
+            <div class="text-left">
+                <h2 class="text-2xl font-bold tracking-wide uppercase">
+                    DATABASE SYSTEMS
+                </h2>
+
+                <p class="text-purple-400 text-xs font-medium tracking-[0.2em] uppercase">
+                    DATA MODELING & SQL MANAGEMENT
+                </p>
+            </div>
+        </div>
+
+        <span id="icon-database-y2"
+            class="text-purple-500 transition-transform duration-300 text-sm tracking-widest">
+            DETAILS
+            ↓
+        </span>
+
+    </button>
+
+    <div id="database-y2" class="accordion-content">
+        <div class="p-10 border-t border-white/5 bg-white/[0.01] text-center">
+
+            <h3 class="text-purple-300 text-2xl font-bold tracking-wider mb-4 uppercase">
+                Coming Soon
+            </h3>
+
+            <p class="text-gray-300 text-sm leading-7 max-w-lg mx-auto">
+                This course has not been studied yet
+                Details will be added after completing the semester
+            </p>
+
+        </div>
+    </div>
+</div>
+
+<!--SYSTEM ANALYSIS AND DESIGN-->
+<div class="glow-card overflow-hidden">
+    <button onclick="toggleCard('sad-y2')"
+            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+        <div class="flex items-center gap-6">
+            <div class="w-1 bg-blue-500 h-10 rounded-full"></div>
+            <div class="text-left">
+                <h2 class="text-2xl font-bold tracking-wide uppercase">SYSTEM ANALYSIS AND DESIGN</h2>
+                <p class="text-blue-400 text-xs font-medium tracking-[0.2em] uppercase">
+                    SOFTWARE PLANNING & UML DESIGN
+                </p>
+            </div>
+        </div>
+        <span id="icon-sad-y2"
+              class="text-blue-500 transition-transform duration-300 text-sm tracking-widest">
+            DETAILS
+            ↓
+        </span>
+    </button>
+
+    <div id="sad-y2" class="accordion-content">
+        <div class="p-10 border-t border-white/5 bg-white/[0.01] text-center">
+
+            <h3 class="text-blue-300 text-2xl font-bold tracking-wider mb-4 uppercase">
+                Coming Soon
+            </h3>
+
+            <p class="text-gray-300 text-sm leading-7 max-w-lg mx-auto">
+                This course has not been studied yet
+                Details will be added after completing the semester
+            </p>
+
+        </div>
+    </div>
+</div>
+
+<!--COMPUTER AND INFORMATION SECURITY-->
+<div class="glow-card overflow-hidden">
+    <button onclick="toggleCard('security-y2')"
+            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+        <div class="flex items-center gap-6">
+            <div class="w-1 bg-red-500 h-10 rounded-full"></div>
+            <div class="text-left">
+                <h2 class="text-2xl font-bold tracking-wide uppercase">COMPUTER AND INFORMATION SECURITY</h2>
+                <p class="text-red-400 text-xs font-medium tracking-[0.2em] uppercase">
+                    CYBERSECURITY & DATA PROTECTION
+                </p>
+            </div>
+        </div>
+        <span id="icon-security-y2"
+              class="text-red-500 transition-transform duration-300 text-sm tracking-widest">
+            DETAILS
+            ↓
+        </span>
+    </button>
+
+    <div id="security-y2" class="accordion-content">
+        <div class="p-10 border-t border-white/5 bg-white/[0.01] text-center">
+
+            <h3 class="text-red-300 text-2xl font-bold tracking-wider mb-4 uppercase">
+                Coming Soon
+            </h3>
+
+            <p class="text-gray-300 text-sm leading-7 max-w-lg mx-auto">
+                This course has not been studied yet
+                Details will be added after completing the semester
+            </p>
+
+        </div>
+    </div>
+</div>
+
+<!--ADVANCED STATISTICS WITH R-->
+<div class="glow-card overflow-hidden">
+    <button onclick="toggleCard('stats-r-y2')"
+            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+        <div class="flex items-center gap-6">
+            <div class="w-1 bg-indigo-500 h-10 rounded-full"></div>
+            <div class="text-left">
+                <h2 class="text-2xl font-bold tracking-wide uppercase">ADVANCED STATISTICS WITH R</h2>
+                <p class="text-indigo-400 text-xs font-medium tracking-[0.2em] uppercase">
+                    DATA ANALYSIS & R PROGRAMMING
+                </p>
+            </div>
+        </div>
+        <span id="icon-stats-r-y2"
+              class="text-indigo-500 transition-transform duration-300 text-sm tracking-widest">
+            DETAILS
+            ↓
+        </span>
+    </button>
+
+    <div id="stats-r-y2" class="accordion-content">
+        <div class="p-10 border-t border-white/5 bg-white/[0.01] text-center">
+
+            <h3 class="text-indigo-300 text-2xl font-bold tracking-wider mb-4 uppercase">
+                Coming Soon
+            </h3>
+
+            <p class="text-gray-300 text-sm leading-7 max-w-lg mx-auto">
+                This course has not been studied yet
+                Details will be added after completing the semester
+            </p>
+
+        </div>
+    </div>
+</div>
+
+<!--TECHNICAL WRITING-->
+<div class="glow-card overflow-hidden">
+    <button onclick="toggleCard('tech-writing-y2')"
+            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+        <div class="flex items-center gap-6">
+            <div class="w-1 bg-teal-500 h-10 rounded-full"></div>
+            <div class="text-left">
+                <h2 class="text-2xl font-bold tracking-wide uppercase">TECHNICAL WRITING</h2>
+                <p class="text-teal-400 text-xs font-medium tracking-[0.2em] uppercase">
+                    REPORTS, DOCUMENTATION & COMMUNICATION
+                </p>
+            </div>
+        </div>
+        <span id="icon-tech-writing-y2"
+              class="text-teal-500 transition-transform duration-300 text-sm tracking-widest">
+            DETAILS
+            ↓
+        </span>
+    </button>
+
+    <div id="tech-writing-y2" class="accordion-content">
+        <div class="p-10 border-t border-white/5 bg-white/[0.01] text-center">
+
+            <h3 class="text-teal-300 text-2xl font-bold tracking-wider mb-4 uppercase">
+                Coming Soon
+            </h3>
+
+            <p class="text-gray-300 text-sm leading-7 max-w-lg mx-auto">
+                This course has not been studied yet
+                Details will be added after completing the semester
+            </p>
+
+        </div>
+    </div>
+</div>
+
+ <!--quran-->
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('quran')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-green-600 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">Holy Quran</h2>
+                                <p class="text-green-400 text-xs font-medium tracking-[0.2em] uppercase">
+                                    Religious
+                                    Awareness
+                                    & Islamic Values
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-quran"
+                              class="text-green-500 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="quran" class="accordion-content">
+                        <div class="p-8 border-t border-white/5 bg-white/[0.01]">
+
+                            <div class="mb-8">
+                                <h3 class="text-green-300 text-[10px] font-bold tracking-[0.3em] uppercase mb-3 opacity-50">
+                                    Core Concept
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed font-light italic">
+                                    تنمية الوعي الديني وربط الجانب العلمي بالقيم الإيمانية والإنسانية لبناء شخصية مسلمة
+                                    متكاملة.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-6 border-t border-white/5">
+
+                                <div>
+                                    <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                        Syllabus Content
+                                    </h4>
+                                    <ul class="text-sm text-gray-400 space-y-3">
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-green-600 rounded-full"></span>
+                                            حفظ ثاني خمسة أجزاء من القرآن الكريم
+                                         ( من العنكبوت إلى الجاثية)
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-green-600 rounded-full"></span>
+                                            دراسة سور وآيات مختارة
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-green-600 rounded-full"></span>
+                                            وفهم المعاني والقيم المستفادة.
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-green-600 rounded-full"></span>
+                                            بالإضافة إلى تطبيق أحكام التلاوة الصحيحة.
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="space-y-8">
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Acquired
+                                            Skills
+                                        </h4>
+                                        <p class="text-sm text-gray-300 font-light">
+                                            تعزيز الانضباط الذاتي والالتزام الأخلاقي، وتقوية الذاكرة، والارتباط بالهوية
+                                            الأزهرية والقيم الإسلامية.
+                                        </p>
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    <button id="backToTop" onclick="scrollToTop()"
+            style="display: none; position: fixed; bottom: 32px; right: 32px; z-index: 50; padding: 12px; border-radius: 9999px; background-color: rgba(79, 70, 229, 0.2); color: white; border: none; cursor: pointer; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);">
+        <svg xmlns="http://www.w3.org/2000/svg" style="height: 24px; width: 24px;" fill="none" viewBox="0 0 24 24"
+             stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+        </svg>
+    </button>
+
+    <script>
+        function switchTerm(term) {
+        const b1 = document.getElementById('btn1'), b2 = document.getElementById('btn2');
+        const c1 = document.getElementById('term1-content'), c2 = document.getElementById('term2-content');
+
+        if (term === 1) {
+        b1.classList.add('tab-active'); b2.classList.remove('tab-active');
+        c1.classList.remove('hidden'); c2.classList.add('hidden');
+        } else {
+        b2.classList.add('tab-active'); b1.classList.remove('tab-active');
+        c2.classList.remove('hidden'); c1.classList.add('hidden');
+        }
+        }
+
+        function toggleCard(id) {
+        const card = document.getElementById(id);
+        const icon = document.getElementById('icon-' + id);
+
+        // الفتح والقفل باستخدام الكلاس اللي إنتِ معرفاه في الـ CSS
+        card.classList.toggle('open');
+
+        // تغيير شكل السهم/النص بهدوء
+        if (card.classList.contains('open')) {
+        icon.innerText = 'CLOSE ↑';
+        icon.style.opacity = '1';
+        } else {
+        icon.innerText = 'DETAILS ↓';
+        icon.style.opacity = '0.5';
+        }
+        }
+
+        const btn = document.getElementById("backToTop");
+
+        window.onscroll = function () {
+        // لو نزلتي أكتر من 300 بكسل
+        if (window.scrollY > 300) {
+        btn.style.display = "block"; // يظهر فوراً
+        } else {
+        btn.style.display = "none";  // يختفي فوراً
+        }
+        };
+
+        function scrollToTop() {
+        window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+        });
+        }
+    </script>
+
+    <div class="btn-back-wrapper">
+        <a href="home.html" class="btn-back" title="Back to Home">
+            &nbsp;Back to Home
+        </a>
+    </div>
+</body>
+
+</html>

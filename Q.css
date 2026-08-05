@@ -1,0 +1,188 @@
+html {
+    background-color: #050d1d !important;
+    background: linear-gradient(135deg, #0a192f 0%, #050d1d 100%) no-repeat center center fixed;
+    background-size: cover;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #0a192f 0%, #050d1d 100%);
+    font-family: Arial;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    padding: 50px 0;
+}
+/* container */
+.container {
+    width: 90%;
+    max-width: 900px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+/* title */
+h1 {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+    h1 span {
+        color: #ffc107; /* تغير من اللبني إلى الذهبي */
+    }
+
+.subtitle {
+    color: #ffffff; /* تغير للأبيض الناصع ليتناسق مع نصوص العناوين */
+    font-size: 22px;
+    line-height: 2;
+}
+
+.line {
+    width: 100px;
+    height: 5px;
+    background: #ffc107; /* الخط الفاصل باللون الذهبي */
+    margin: 25px auto 50px;
+    border-radius: 20px;
+}
+
+/* FAQ box */
+.faq-box {
+    background: #08142d;
+    border: 2px solid #163f7a;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(255, 193, 7, 0.15); /* إضاءة خفيفة باللون الذهبي بدل اللبني */
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+/* question */
+.faq-question {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    padding: 25px;
+    cursor: pointer;
+}
+
+    .faq-question h2 {
+        color: #ffffff; /* نص السؤال بالأبيض الناصع */
+        font-size: 28px;
+        text-align: right;
+        flex: 1;
+    }
+
+/* button */
+/* شكل زرار السهم الأساسي (مربع بحواف ناعمة) */
+.btn {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 12px; /* رجعناه مربع بنفس الانحناء الهادي */
+    background: rgba(255, 193, 7, 0.15); /* خلفية ذهبية شفافة خفيفة */
+    color: #ffc107; /* السهم باللون الذهبي */
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 193, 7, 0.3); /* حد ذهبي خفيف */
+}
+
+/* عند التمرير عليه بالماوس (Hover) */
+.faq-question:hover .btn {
+    background: #ffc107;
+    color: #050d1d;
+    box-shadow: 0 0 12px rgba(255, 193, 7, 0.4);
+}
+
+/* وقت فتح السؤال (Active / Open State) */
+.btn.active {
+    transform: rotate(180deg);
+    background: #ffc107; /* يتحول لذهبي مصمت وقت الفتح */
+    color: #050d1d; /* السهم يبان باللون الغامق */
+    box-shadow: 0 0 15px rgba(255, 193, 7, 0.5); /* إضاءة ذهبية شيك */
+}
+
+/* answer animation */
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    padding: 0 25px;
+    transition: all 0.5s ease;
+    border-top: 2px solid #163f7a;
+}
+
+    .faq-answer.show {
+        max-height: 600px;
+        opacity: 1;
+        padding: 25px;
+    }
+
+    /* text */
+    .faq-answer p {
+        background: #112347;
+        border-radius: 20px;
+        padding: 20px;
+        margin: 10px 0;
+        font-size: 22px;
+        line-height: 2;
+        color: #d8e6ff;
+        border: 1px solid #1f3b6d;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+/* home button ثابت */
+.btn-back-wrapper {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.btn-back {
+    display: inline-block;
+    padding: 14px 35px;
+    background: linear-gradient(45deg, #e6b422, #c9971a);
+    color: #0a0e1a;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    transition: all 0.4s ease;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+    .btn-back::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -70%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        transform: skewX(-20deg);
+        transition: left 0.7s ease;
+    }
+
+    .btn-back:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 10px 30px rgba(240, 192, 64, 0.3), 0 0 0 4px rgba(240, 192, 64, 0.1);
+        background: linear-gradient(45deg, #f0c040, #d4aa30);
+    }
+
+        .btn-back:hover::before {
+            left: 120%;
+        }

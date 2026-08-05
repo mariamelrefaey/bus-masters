@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>first-year</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+    background-color: #031231; 
+            color: white;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        /* تثبيت خلفية الأزهر الشريف ورا الموقع */
+        .bg-azhar {
+            position: fixed;
+            inset: 0;
+            z-index: -20;
+            background-image: url('azher.jpg');
+            /* اسم الصورة اللي حفظتيه */
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+            /* وضوح الصورة */
+        }
+
+        /* طبقة تدرج لوني عشان الكلام يبان بوضوح */
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -10;
+            background: linear-gradient(to bottom, rgba(8, 9, 21, 0.4), #080915 90%);
+        }
+
+        /* تثبيت خلفية الأزهر الشريف ورا الموقع */
+        /* تثبيت خلفية الأزهر الشريف ورا الموقع */
+        .bg-azhar {
+            position: fixed;
+            inset: 0;
+            z-index: -20;
+            /* جربي السطر ده بالتحديد - لو الصورة بجودة عالية خليها 0.5 */
+            background: url('azher.jpg') no-repeat center center fixed;
+            background-size: cover;
+            opacity: 0.05;
+            /* رفعنا الشفافية عشان تبان غصب عنها */
+        }
+
+        /* طبقة تدرج لوني خفيفة جداً عشان متغطيش على الصورة */
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -10;
+            /* خليناها شفافة أكتر من فوق */
+            background: linear-gradient(to bottom, rgba(8, 9, 21, 0.2), #080915 100%);
+        }
+
+        /* العنوان - Minimal Frame */
+        .minimal-frame {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 2.5rem 4rem;
+            display: inline-block;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif !important;
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            letter-spacing: 0.1em;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        /* أزرار الترمات وحل مشكلة الخط اللي مكنش بينقل */
+        .term-btn {
+            padding: 12px 30px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #9ca3af;
+            transition: 0.3s;
+        }
+
+        .tab-active {
+            background: rgba(99, 102, 241, 0.2);
+            color: white !important;
+            border-bottom: 4px solid #6366f1;
+            box-shadow: 0 10px 20px -10px #6366f1;
+        }
+
+        /* شكل الكروت والقوائم */
+        .glow-card {
+            background: rgba(23, 25, 48, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: 0.3s;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0, 1, 0, 1);
+        }
+
+        .accordion-content.open {
+            max-height: 2000px;
+            transition: all 0.8s ease-in-out;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* الخط الكلاسيكي للعنوان */
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            letter-spacing: 0.15em;
+            font-weight: 700;
+            /* توهج خفيف يخلي الكلمة تنطق */
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            margin-top: 10px;
+        }
+
+        /* حركة بسيطة للدوائر الصغيرة تخلي الموقع حيوي */
+        @keyframes pulse-dot {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.5);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .rounded-full {
+            animation: pulse-dot 2s infinite ease-in-out;
+        }
+        /* ========== زر الرجوع ========== */
+        .btn-back-wrapper {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 14px 35px;
+            background: linear-gradient(45deg, #e6b422, #c9971a);
+            color: #0a0e1a;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+            .btn-back::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -70%;
+                width: 50%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+                transform: skewX(-20deg);
+                transition: left 0.7s ease;
+            }
+
+            .btn-back:hover {
+                transform: translateY(-3px) scale(1.05);
+                box-shadow: 0 10px 30px rgba(240, 192, 64, 0.3), 0 0 0 4px rgba(240, 192, 64, 0.1);
+                background: linear-gradient(45deg, #f0c040, #d4aa30);
+            }
+
+                .btn-back:hover::before {
+                    left: 120%;
+                }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-azhar"></div>
+    <div class="bg-overlay"></div>
+
+    <div class="max-w-5xl mx-auto px-6 py-16 relative z-10">
+
+        <header class="text-center mb-16 relative">
+            <div class="flex items-center justify-center gap-4 mb-2">
+                <div class="h-[1px] w-24 bg-blue-500/50 relative">
+                    <div class="absolute -left-1 -top-[3px] w-2 h-2 rounded-full bg-blue-500"></div>
+                </div>
+
+                <div class="flex flex-col items-center">
+                    <span class="text-blue-400 text-2xl mb-1">📖</span>
+                    <span class="text-[10px] tracking-[0.3em] text-blue-300 font-bold uppercase">
+                        Computers &
+                        AI
+                    </span>
+                </div>
+
+                <div class="h-[1px] w-24 bg-blue-500/50 relative">
+                    <div class="absolute -right-1 -top-[3px] w-2 h-2 rounded-full bg-blue-500"></div>
+                </div>
+            </div>
+
+            <h1 class="main-title text-white uppercase">Your Guide To Materials</h1>
+
+            <p class="text-blue-400 tracking-[0.5em] text-[12px] font-bold mt-4 uppercase opacity-80">
+                Learn • Discover • Grow
+            </p>
+        </header>
+
+        <div class="flex justify-center gap-6 mb-12">
+            <button id="btn1" onclick="switchTerm(1)" class="term-btn tab-active">First Term</button>
+            <button id="btn2" onclick="switchTerm(2)" class="term-btn">Second Term</button>
+        </div>
+
+        <!-- Card Container -->
+        <div id="term1-content">
+            <div class="max-w-4xl mx-auto px-4 space-y-6">
+                <!--programing-->
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('cpp')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-indigo-500 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">Programming</h2>
+                                <p class="text-indigo-400 text-xs font-medium tracking-[0.2em] uppercase">
+                                    C++ language
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-cpp"
+                              class="text-indigo-500 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="cpp" class="accordion-content">
+                        <div class="p-8 border-t border-white/5 bg-white/[0.01]">
+
+                            <div class="mb-8">
+                                <h3 class="text-indigo-300 text-[10px] font-bold tracking-[0.3em] uppercase mb-3 opacity-50">
+                                    Core Concept
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed font-light italic">
+                                    تُعد من أقوى اللغات البرمجية وأكثرها مرونة، حيث تمنح المبرمج تحكماً كاملاً في موارد
+                                    الجهاز والذاكرة ،
+                                    دراستها تبني لديك أساساً برمجياً صلباً يجعل تعلم أي لغة أخرى لاحقاً أمراً سهلاً،
+                                    كما أنها المدخل الأساسي لفهم البرمجة الكائنية (OOP).
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-6 border-t border-white/5">
+
+                                <div>
+                                    <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                        Syllabus Topics
+                                    </h4>
+                                    <ul class="text-sm text-gray-400 space-y-3">
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-indigo-500 rounded-full"></span>
+                                            Data Types & Variables
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-indigo-500 rounded-full"></span>
+                                            Selection Statements (Conditionals)
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-indigo-500 rounded-full"></span>
+                                            Loops & Iterations
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-indigo-500 rounded-full"></span>
+                                            Arrays & Memory Management
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="space-y-8">
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Acquired
+                                            Skills
+                                        </h4>
+                                        <p class="text-sm text-gray-300 font-light">
+                                            القدرة على كتابة أكواد برمجية منظمة.
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Career
+                                            Pathways
+                                        </h4>
+                                        <div class="flex flex-wrap gap-2 mb-4">
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-indigo-300">
+                                                Game
+                                                Developer
+                                            </span>
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-indigo-300">
+                                                Systems
+                                                Programmer
+                                            </span>
+                                        </div>
+                                        <ul class="text-[11px] text-gray-500 space-y-1 italic">
+                                            <li>• Embedded Systems (Automotive/Aviation)</li>
+                                            <li>• High-Performance Computing</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--COMPUTING FUNDAMENTALS-->
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('fundamentals')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-cyan-500 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">Computer Fundamentals</h2>
+                                <p class="text-cyan-400 text-xs font-medium tracking-[0.2em] uppercase">
+                                    Hardware, Logic
+                                    &
+                                    Systems
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-fundamentals"
+                              class="text-cyan-500 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="fundamentals" class="accordion-content">
+                        <div class="p-8 border-t border-white/5 bg-white/[0.01]">
+
+                            <div class="mb-8">
+                                <h3 class="text-cyan-300 text-[10px] font-bold tracking-[0.3em] uppercase mb-3 opacity-50">
+                                    Core
+                                    Concept
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed font-light italic">
+                                    تغطي هذه المادة الجوانب النظرية والعملية لكيفية عمل الكمبيوتر بدءاً من فهم لغة الآلة
+                                    وهي (Binary) وصولاً إلى كيفية تنظيم البيانات وتفاعل المكونات الداخلية مثل المعالج
+                                    والذاكرة ، تشرح المادة أيضاً العلاقة الوثيقة بين المكونات المادية (Hardware)
+                                    والبرمجيات (Software).
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-6 border-t border-white/5">
+
+                                <div>
+                                    <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                        Syllabus Topics
+                                    </h4>
+                                    <ul class="text-sm text-gray-400 space-y-3">
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-cyan-500 rounded-full"></span>
+                                            Number Systems (Binary, Hex, etc.)
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-cyan-500 rounded-full"></span>
+                                            Component Interaction & Data Processing
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-cyan-500 rounded-full"></span>
+                                            Logic Gates & Digital Circuits
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-cyan-500 rounded-full"></span>
+                                            Input/Output & Storage Hierarchy
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="space-y-8">
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Acquired
+                                            Skills
+                                        </h4>
+                                        <p class="text-sm text-gray-300 font-light">
+                                            لإلمام بكيفية عمل الجهاز والقدرة على التمييز بين التقنيات والبروتوكولات
+                                            المختلفة ،تعد أساساً لمجالات معمارية الحاسب (Computer Architecture).
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Career
+                                            Pathways
+                                        </h4>
+                                        <div class="flex flex-wrap gap-2 mb-4">
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-cyan-300">
+                                                Security
+                                                Analyst
+                                            </span>
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-cyan-300">
+                                                Computer
+                                                Engineer
+                                            </span>
+                                        </div>
+                                        <ul class="text-[11px] text-gray-500 space-y-1 italic">
+                                            <li>• Hardware Design & Verification</li>
+                                            <li>• Infrastructure Support</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--DISCRETE-->
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('discrete')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-violet-500 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">Discrete Mathematics</h2>
+                                <p class="text-violet-400 text-xs font-medium tracking-[0.2em] uppercase">
+                                    Logic, Sets &
+                                    Graph
+                                    Theory
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-discrete"
+                              class="text-violet-500 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="discrete" class="accordion-content">
+                        <div class="p-8 border-t border-white/5 bg-white/[0.01]">
+
+                            <div class="mb-8">
+                                <h3 class="text-violet-300 text-[10px] font-bold tracking-[0.3em] uppercase mb-3 opacity-50">
+                                    Core Concept
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed font-light italic">
+                                    حيث تدرس المنطق، نظرية المجموعات، والرسوم البيانية
+                                    ،دراسة الأسس الرياضية والتحليلية اللازمة لفهم النظريات الهندسية والبرمجية.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-6 border-t border-white/5">
+
+                                <div>
+                                    <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                        Syllabus Topics
+                                    </h4>
+                                    <ul class="text-sm text-gray-400 space-y-3">
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-violet-500 rounded-full"></span>
+                                            Set Theory & Linear Algebra
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-violet-500 rounded-full"></span>
+                                            Logic Gates & Precise Calculations
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-violet-500 rounded-full"></span>
+                                            Graph Theory & Trees
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="space-y-8">
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Acquired
+                                            Skills
+                                        </h4>
+                                        <p class="text-sm text-gray-300 font-light">
+                                            تقوية التفكير التحليلي،
+                                            والقدرة على نمذجة المشكلات الرياضية واستخدامها في التطبيقات البرمجية المعقدة
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Career
+                                            Pathways
+                                        </h4>
+                                        <div class="flex flex-wrap gap-2 mb-4">
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-violet-300">
+                                                Algorithm
+                                                Engineer
+                                            </span>
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-violet-300">
+                                                Backend
+                                                Developer
+                                            </span>
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-violet-300">
+                                                Data
+                                                Engineer
+                                            </span>
+                                        </div>
+                                        <ul class="text-[11px] text-gray-500 space-y-1 italic">
+                                            <li>• Database Design (SQL Relationships)</li>
+                                            <li>• Cryptography & AI Foundations</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--E-->
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('english')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-amber-500 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">Technical English</h2>
+                                <p class="text-amber-400 text-xs font-medium tracking-[0.2em] uppercase">
+                                    Communication &
+                                    Tech
+                                    Literacy
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-english"
+                              class="text-amber-500 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="english" class="accordion-content">
+                        <div class="p-8 border-t border-white/5 bg-white/[0.01]">
+
+                            <div class="mb-8">
+                                <h3 class="text-amber-300 text-[10px] font-bold tracking-[0.3em] uppercase mb-3 opacity-50">
+                                    Core
+                                    Concept
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed font-light italic">
+                                    تعتبر اللغة الرسمية للعلم والتكنولوجيا في العصر الحديث ،
+                                    دراستها لا تقتصر على القواعد فقط، بل تهدف لتمكينك من قراءة الأبحاث التقنية،
+                                    التعامل مع واجهات البرامج العالمية،
+                                    والتواصل بفعالية في بيئات العمل الدولية التي تتطلب لغة مشتركة.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-6 border-t border-white/5">
+
+                                <div>
+                                    <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                        Syllabus Topics
+                                    </h4>
+                                    <ul class="text-sm text-gray-400 space-y-3">
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-amber-500 rounded-full"></span>
+                                            Advanced Grammar & Syntax
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-amber-500 rounded-full"></span>
+                                            Technical Terminology (IT & CS)
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-amber-500 rounded-full"></span>
+                                            Academic Writing Skills
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="space-y-8">
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Acquired
+                                            Skills
+                                        </h4>
+                                        <p class="text-sm text-gray-300 font-light">
+                                            القدرة على فهم المراجع الأجنبية، كتابة تقارير فنية،
+                                            والتواصل بفعالية في بيئة العمل الدولية.
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Professional
+                                            Impact
+                                        </h4>
+                                        <div class="flex flex-wrap gap-2 mb-4">
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-amber-300">
+                                                Technical
+                                                Writer
+                                            </span>
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-amber-300">
+                                                Global
+                                                Communicator
+                                            </span>
+                                        </div>
+                                        <ul class="text-[11px] text-gray-500 space-y-1 italic">
+                                            <li>• Documentation & Reporting</li>
+                                            <li>• Professional Networking</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--FIGH-->
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('fiqh')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-emerald-500 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">AI Jurisprudence (Fiqh)</h2>
+                                <p class="text-emerald-400 text-xs font-medium tracking-[0.2em] uppercase">
+                                    Ethics &
+                                    Islamic
+                                    Legislation
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-fiqh"
+                              class="text-emerald-500 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="fiqh" class="accordion-content">
+                        <div class="p-8 border-t border-white/5 bg-white/[0.01]">
+
+                            <div class="mb-8">
+                                <h3 class="text-emerald-300 text-[10px] font-bold tracking-[0.3em] uppercase mb-3 opacity-50">
+                                    Core Concept
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed font-light italic">
+                                    تدرس المادة القواعد الشرعية التي تحكم التعامل مع الذكاء الاصطناعي ،
+                                    تناقش المادة الأحكام الفقهية المتعلقة بصناعة الروبوتات التي تشبه البشر أو الحيوانات
+                                    (المحاكاة الكاملة) ،
+                                    والكثير من الأحكام الفقهيه اللتي اثارة اتجاه العلماء لها .
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-6 border-t border-white/5">
+
+                                <div>
+                                    <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                        Syllabus Topics
+                                    </h4>
+                                    <ul class="text-sm text-gray-400 space-y-3">
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-emerald-500 rounded-full"></span>
+                                            تشمل حكم صناعة الروبوت.
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-emerald-500 rounded-full"></span>
+                                            والسيارات ذاتيه القيادة .
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-emerald-500 rounded-full"></span>
+                                            احكام تتعلق بإستخدام الذكاء الإصطناعي و إدراجه في عدة مجالات منها الطبيه و
+                                            غيره .
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="space-y-8">
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Acquired
+                                            Skills
+                                        </h4>
+                                        <p class="text-sm text-gray-300 font-light">
+                                            تكوين ملكة فقهية تساعد الطالب على فهم الضوابط الشرعية في حياته اليومية
+                                            والعملية.
+                                        </p>
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--social-skills-->
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('social-skills')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-pink-500 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">Social Skills</h2>
+                                <p class="text-pink-400 text-xs font-medium tracking-[0.2em] uppercase">
+                                    Leadership &
+                                    Soft
+                                    Skills
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-social-skills"
+                              class="text-pink-500 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="social-skills" class="accordion-content">
+                        <div class="p-8 border-t border-white/5 bg-white/[0.01]">
+
+                            <div class="mb-8">
+                                <h3 class="text-pink-300 text-[10px] font-bold tracking-[0.3em] uppercase mb-3 opacity-50">
+                                    Core
+                                    Concept
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed font-light italic">
+                                    تعد أداة حيوية تركز على فن التواصل، القيادة، والعمل الجماعي ،
+                                    تعزيز المهارات الشخصية التي تجعل المهندس قادراً على الاندماج في بيئة العمل، وفن
+                                    الإقناع، والتعامل مع الآخرين.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-6 border-t border-white/5">
+
+                                <div>
+                                    <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                        Syllabus Topics
+                                    </h4>
+                                    <ul class="text-sm text-gray-400 space-y-3">
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-pink-500 rounded-full"></span>
+                                            Body Language & Non-verbal Communication
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-pink-500 rounded-full"></span>
+                                            Time Management & Problem Solving
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-pink-500 rounded-full"></span>
+                                            Critical Thinking & Conflict Resolution
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="space-y-8">
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Acquired
+                                            Skills
+                                        </h4>
+                                        <p class="text-sm text-gray-300 font-light">
+                                            التمكن من مهارات العرض والعمل ضمن فريق بذكاء اجتماعي ، leader ship
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Career
+                                            Pathways
+                                        </h4>
+                                        <div class="flex flex-wrap gap-2 mb-4">
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-pink-300">
+                                                Tech
+                                                Lead
+                                            </span>
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-pink-300">
+                                                Project
+                                                Manager
+                                            </span>
+                                        </div>
+                                        <ul class="text-[11px] text-gray-500 space-y-1 italic">
+                                            <li>• Management & Promotion Potential</li>
+                                            <li>• Effective Interview Performance</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--physics-->
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('physics')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-blue-400 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">Physics for Engineers</h2>
+                                <p class="text-blue-300 text-xs font-medium tracking-[0.2em] uppercase">
+                                    Electromagnetism
+                                    &
+                                    Mechanics
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-physics"
+                              class="text-blue-400 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="physics" class="accordion-content">
+                        <div class="p-8 border-t border-white/5 bg-white/[0.01]">
+
+                            <div class="mb-8">
+                                <h3 class="text-blue-200 text-[10px] font-bold tracking-[0.3em] uppercase mb-3 opacity-50">
+                                    Core
+                                    Concept
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed font-light italic">
+                                    تركز على دراسة الظواهر الطبيعية من خلال الملاحظة والقياس الرياضي ،
+                                    مع دراسة النظريات والدوائر الكهربيه .
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-6 border-t border-white/5">
+
+                                <div>
+                                    <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                        Syllabus Topics
+                                    </h4>
+                                    <ul class="text-sm text-gray-400 space-y-3">
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-blue-400 rounded-full"></span>
+                                            Classical Mechanics & Light
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-blue-400 rounded-full"></span>
+                                            Static Electricity & Electric Currents
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-blue-400 rounded-full"></span>
+                                            Resistors & Semiconductor Physics
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="space-y-8">
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Acquired
+                                            Skills
+                                        </h4>
+                                        <p class="text-sm text-gray-300 font-light">
+                                            فهم الأساس العلمي للقطع الإلكترونية والقدرة على تطبيق القوانين الفيزيائية في
+                                            حل المسائل التقنية.
+
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Career
+                                            Pathways
+                                        </h4>
+                                        <div class="flex flex-wrap gap-2 mb-4">
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-blue-300">
+                                                Robotics
+                                                Engineer
+                                            </span>
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-blue-300">
+                                                Hardware
+                                                Engineer
+                                            </span>
+                                        </div>
+                                        <ul class="text-[11px] text-gray-500 space-y-1 italic">
+                                            <li>• Game Engine Physics Development</li>
+                                            <li>• Circuit Design & Analysis</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div id="term2-content" class="hidden">
+            <div class="max-w-4xl mx-auto px-4 space-y-6">
+
+                <!--OOP-->
+
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('oop-java')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-orange-600 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">Programming</h2>
+                                <p class="text-orange-400 text-xs font-medium tracking-[0.2em] uppercase">
+                                    OOP Java
+                                    language
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-oop-java"
+                              class="text-orange-500 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="oop-java" class="accordion-content">
+                        <div class="p-8 border-t border-white/5 bg-white/[0.01]">
+
+                            <div class="mb-8">
+                                <h3 class="text-orange-300 text-[10px] font-bold tracking-[0.3em] uppercase mb-3 opacity-50">
+                                    Core Concept
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed font-light italic">
+                                    تُعتبر مادة Object-Oriented Programming (OOP) باستخدام لغة Java النقلة النوعية من
+                                    البرمجة التقليدية إلى هندسة البرمجيات الحديثة.
+                                    وهي تعتمد على تنظيم الكود داخل وحدات تُسمى Classes لتساعد على تسهيل الكود للمبرمج .
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-6 border-t border-white/5">
+
+                                <div>
+                                    <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                        Syllabus Topics
+                                    </h4>
+                                    <ul class="text-sm text-gray-400 space-y-3">
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-orange-600 rounded-full"></span>
+                                            Classes & Objects
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-orange-600 rounded-full"></span>
+                                            Inheritance & Polymorphism
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-orange-600 rounded-full"></span>
+                                            Encapsulation & Abstraction
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-orange-600 rounded-full"></span>
+                                            Exception Handling
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="space-y-8">
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Acquired
+                                            Skills
+                                        </h4>
+                                        <p class="text-sm text-gray-300 font-light">
+                                            تنمية مهارات التفكير المنطقي، Problem Solving
+                                            ، وفهم كيفية تصميم البرامج بطريقة منظمة باستخدام الكائنات (Objects)
+                                            ، مع القدرة على كتابة أكواد قوية ومنظمة وبناء برامج متكاملة بكفاءة عالية.
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Career
+                                            Pathways
+                                        </h4>
+                                        <div class="flex flex-wrap gap-2 mb-4">
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-orange-300">
+                                                Android
+                                                Developer
+                                            </span>
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-orange-300">
+                                                Backend
+                                                Dev
+                                            </span>
+                                        </div>
+                                        <ul class="text-[11px] text-gray-500 space-y-1 italic">
+                                            <li>• Enterprise Software Solutions</li>
+                                            <li>• Mobile Application Architecture</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--P&S-->
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('statistics')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-purple-500 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">Statistics & Probability</h2>
+                                <p class="text-purple-400 text-xs font-medium tracking-[0.2em] uppercase">
+                                    Data Analysis
+                                    & AI
+                                    Foundation
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-statistics"
+                              class="text-purple-500 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="statistics" class="accordion-content">
+                        <div class="p-8 border-t border-white/5 bg-white/[0.01]">
+
+                            <div class="mb-8">
+                                <h3 class="text-purple-300 text-[10px] font-bold tracking-[0.3em] uppercase mb-3 opacity-50">
+                                    Core Concept
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed font-light italic">
+                                    تزويد الطالب بالمفاهيم الأساسية في علم الإحصاء ونظرية الاحتمالات، والتي تُعد ركيزة
+                                    مهمة في الذكاء الاصطناعي وتحليل البيانات.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-6 border-t border-white/5">
+
+                                <div>
+                                    <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                        Syllabus Topics
+                                    </h4>
+                                    <ul class="text-sm text-gray-400 space-y-3">
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-purple-500 rounded-full"></span>
+                                            Measures of Central Tendency
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-purple-500 rounded-full"></span>
+                                            Mean, Median, and Mode
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-purple-500 rounded-full"></span>
+                                            Probability Theory & Distributions
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-purple-500 rounded-full"></span>
+                                            Data Variation & Dispersion
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="space-y-8">
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Acquired
+                                            Skills
+                                        </h4>
+                                        <p class="text-sm text-gray-300 font-light">
+                                            تنمية القدرة على تحليل البيانات علمياً واتخاذ القرارات الدقيقة بناءً على
+                                            النتائج الإحصائية.
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Career
+                                            Pathways
+                                        </h4>
+                                        <div class="flex flex-wrap gap-2 mb-4">
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-purple-300">
+                                                Data
+                                                Scientist
+                                            </span>
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-purple-300">
+                                                Business
+                                                Analyst
+                                            </span>
+                                        </div>
+                                        <ul class="text-[11px] text-gray-500 space-y-1 italic">
+                                            <li>• Data Analytics & Visualization</li>
+                                            <li>• Predictive Modeling</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--ethics-->
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('ethics')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-emerald-500 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">Aqidah & Ethics</h2>
+                                <p class="text-emerald-400 text-xs font-medium tracking-[0.2em] uppercase">
+                                    Islamic
+                                    Values &
+                                    Professional Conduct
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-ethics"
+                              class="text-emerald-500 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="ethics" class="accordion-content">
+                        <div class="p-8 border-t border-white/5 bg-white/[0.01]">
+
+                            <div class="mb-8">
+                                <h3 class="text-emerald-300 text-[10px] font-bold tracking-[0.3em] uppercase mb-3 opacity-50">
+                                    Core Concept
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed font-light italic">
+                                    ترسيخ المفاهيم الصحيحة للعقيدة الإسلامية وتعزيز القيم الأخلاقية والسلوكيات الإيجابية
+                                    لبناء شخصية متوازنة.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-6 border-t border-white/5">
+
+                                <div>
+                                    <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                        Syllabus Topics
+                                    </h4>
+                                    <ul class="text-sm text-gray-400 space-y-3">
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-emerald-500 rounded-full"></span>
+                                            أصول العقيدة الإسلامية.
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-emerald-500 rounded-full"></span>
+                                            المبادئ الأخلاقية في الحياة العملية.
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-emerald-500 rounded-full"></span>
+                                            الالتزام الديني في التعاملات العلمية والمهنية.
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="space-y-8">
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Acquired
+                                            Skills
+                                        </h4>
+                                        <p class="text-sm text-gray-300 font-light">
+                                            إعداد طالب قادر على تحمل المسؤولية المجتمعية والمهنية بأمانة، وانضباط، وخلق
+                                            أزهري قويم.
+                                        </p>
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--CALC-->
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('calculus')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-cyan-500 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">Calculus</h2>
+                                <p class="text-cyan-400 text-xs font-medium tracking-[0.2em] uppercase">
+                                    Mathematical
+                                    Analysis & AI Logic
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-calculus"
+                              class="text-cyan-500 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="calculus" class="accordion-content">
+                        <div class="p-8 border-t border-white/5 bg-white/[0.01]">
+
+                            <div class="mb-8">
+                                <h3 class="text-cyan-300 text-[10px] font-bold tracking-[0.3em] uppercase mb-3 opacity-50">
+                                    Core Concept
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed font-light italic">
+                                    مادة رياضية أساسية يعتمد عليها تخصص الحاسبات والذكاء الاصطناعي في بناء الخوارزميات
+                                    والنماذج الرياضية.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-6 border-t border-white/5">
+
+                                <div>
+                                    <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                        Syllabus Topics
+                                    </h4>
+                                    <ul class="text-sm text-gray-400 space-y-3">
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-cyan-500 rounded-full"></span>
+                                            Limits & Continuity
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-cyan-500 rounded-full"></span>
+                                            Differentiation (Derivatives)
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-cyan-500 rounded-full"></span>
+                                            Integration (Integrals)
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-cyan-500 rounded-full"></span>
+                                            Detailed Function Analysis
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="space-y-8">
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Acquired
+                                            Skills
+                                        </h4>
+                                        <p class="text-sm text-gray-300 font-light">
+                                            تطوير التفكير التحليلي، والقدرة على حل المشكلات الرياضية المعقدة التي تواجه
+                                            المبرمج في الأنظمة الذكية.
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Career
+                                            Pathways
+                                        </h4>
+                                        <div class="flex flex-wrap gap-2 mb-4">
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-cyan-300">
+                                                ML
+                                                Engineer
+                                            </span>
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-cyan-300">
+                                                Graphics
+                                                Engineer
+                                            </span>
+                                        </div>
+                                        <ul class="text-[11px] text-gray-500 space-y-1 italic">
+                                            <li>• Quantitative Development (Finance)</li>
+                                            <li>• Optimization in Neural Networks</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--quran-->
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('quran')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-green-600 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">Holy Quran</h2>
+                                <p class="text-green-400 text-xs font-medium tracking-[0.2em] uppercase">
+                                    Religious
+                                    Awareness
+                                    & Islamic Values
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-quran"
+                              class="text-green-500 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="quran" class="accordion-content">
+                        <div class="p-8 border-t border-white/5 bg-white/[0.01]">
+
+                            <div class="mb-8">
+                                <h3 class="text-green-300 text-[10px] font-bold tracking-[0.3em] uppercase mb-3 opacity-50">
+                                    Core Concept
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed font-light italic">
+                                    تنمية الوعي الديني وربط الجانب العلمي بالقيم الإيمانية والإنسانية لبناء شخصية مسلمة
+                                    متكاملة.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-6 border-t border-white/5">
+
+                                <div>
+                                    <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                        Syllabus Content
+                                    </h4>
+                                    <ul class="text-sm text-gray-400 space-y-3">
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-green-600 rounded-full"></span>
+                                            حفظ أول خمسة أجزاء من القرآن الكريم
+                                         ( من الأحقاف إلى الناس)
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-green-600 rounded-full"></span>
+                                            دراسة سور وآيات مختارة
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-green-600 rounded-full"></span>
+                                            وفهم المعاني والقيم المستفادة.
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-green-600 rounded-full"></span>
+                                            بالإضافة إلى تطبيق أحكام التلاوة الصحيحة.
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="space-y-8">
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Acquired
+                                            Skills
+                                        </h4>
+                                        <p class="text-sm text-gray-300 font-light">
+                                            تعزيز الانضباط الذاتي والالتزام الأخلاقي، وتقوية الذاكرة، والارتباط بالهوية
+                                            الأزهرية والقيم الإسلامية.
+                                        </p>
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--OS-->
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('os')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-slate-500 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">Operating Systems</h2>
+                                <p class="text-slate-400 text-xs font-medium tracking-[0.2em] uppercase">
+                                    System
+                                    Architecture
+                                    & Resource Management
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-os"
+                              class="text-slate-500 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="os" class="accordion-content">
+                        <div class="p-8 border-t border-white/5 bg-white/[0.01]">
+
+                            <div class="mb-8">
+                                <h3 class="text-slate-300 text-[10px] font-bold tracking-[0.3em] uppercase mb-3 opacity-50">
+                                    Core Concept
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed font-light italic">
+                                    تعريف الطالب بكيفية عمل الحاسب من الداخل ودور نظام التشغيل كمدير لكافة موارد الجهاز.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-6 border-t border-white/5">
+
+                                <div>
+                                    <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                        Syllabus Topics
+                                    </h4>
+                                    <ul class="text-sm text-gray-400 space-y-3">
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-slate-500 rounded-full"></span>
+                                            Process Management & Scheduling
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-slate-500 rounded-full"></span>
+                                            Memory & CPU Allocation
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-slate-500 rounded-full"></span>
+                                            I/O Units & File Systems
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-slate-500 rounded-full"></span>
+                                            Concurrency & Synchronization
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="space-y-8">
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Acquired
+                                            Skills
+                                        </h4>
+                                        <p class="text-sm text-gray-300 font-light">
+                                            فهم البنية البرمجية للأنظمة الحديثة، والقدرة على التعامل مع موارد الحاسب
+                                            بكفاءة برمجية عالية.
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Career
+                                            Pathways
+                                        </h4>
+                                        <div class="flex flex-wrap gap-2 mb-4">
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-slate-300">
+                                                Security
+                                                Engineer
+                                            </span>
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-slate-300">
+                                                Backend
+                                                Dev
+                                            </span>
+                                        </div>
+                                        <ul class="text-[11px] text-gray-500 space-y-1 italic">
+                                            <li>• System Software Development</li>
+                                            <li>• Cloud Infrastructure Engineering</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!--IT-->
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('internet-tech')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-cyan-400 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">Internet Technology</h2>
+                                <p class="text-cyan-300 text-xs font-medium tracking-[0.2em] uppercase">
+                                    Web Technologies
+                                    &
+                                    Networking
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-internet-tech"
+                              class="text-cyan-400 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="internet-tech" class="accordion-content">
+                        <div class="p-8 border-t border-white/5 bg-white/[0.01]">
+
+                            <div class="mb-8">
+                                <h3 class="text-cyan-200 text-[10px] font-bold tracking-[0.3em] uppercase mb-3 opacity-50">
+                                    Core Concept
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed font-light italic">
+                                    استكشاف عالم الشبكات وتقنيات الويب الحديثة، وفهم آلية انتقال البيانات وتطوير المواقع
+                                    الإلكترونية.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-6 border-t border-white/5">
+
+                                <div>
+                                    <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                        Syllabus Topics
+                                    </h4>
+                                    <ul class="text-sm text-gray-400 space-y-3">
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-cyan-400 rounded-full"></span>
+                                            Network Models & Protocols
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-cyan-400 rounded-full"></span>
+                                            Web Design Fundamentals
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-cyan-400 rounded-full"></span>
+                                            Digital Services & Cloud Basics
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-cyan-400 rounded-full"></span>
+                                            Data Transmission Mechanisms
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="space-y-8">
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Acquired
+                                            Skills
+                                        </h4>
+                                        <p class="text-sm text-gray-300 font-light">
+                                            امتلاك البوابة الأولى لفهم عالم التطبيقات والأمن السيبراني، واكتساب مهارات
+                                            مطلوبة بقوة في سوق العمل.
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Career
+                                            Pathways
+                                        </h4>
+                                        <div class="flex flex-wrap gap-2 mb-4">
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-cyan-300">
+                                                Cybersecurity
+                                                Specialist
+                                            </span>
+                                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-cyan-300">
+                                                Network
+                                                Engineer
+                                            </span>
+                                        </div>
+                                        <ul class="text-[11px] text-gray-500 space-y-1 italic">
+                                            <li>• Web Development (Full Stack)</li>
+                                            <li>• Network Infrastructure Design</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--entrepreneurship-->
+                <div class="glow-card overflow-hidden">
+                    <button onclick="toggleCard('entrepreneurship')"
+                            class="w-full p-7 flex justify-between items-center hover:bg-white/[0.03] outline-none">
+                        <div class="flex items-center gap-6">
+                            <div class="w-1 bg-amber-500 h-10 rounded-full"></div>
+                            <div class="text-left">
+                                <h2 class="text-2xl font-bold tracking-wide uppercase">Entrepreneurship</h2>
+                                <p class="text-amber-400 text-xs font-medium tracking-[0.2em] uppercase">
+                                    Innovation &
+                                    Startup Management
+                                </p>
+                            </div>
+                        </div>
+                        <span id="icon-entrepreneurship"
+                              class="text-amber-500 transition-transform duration-300 text-sm tracking-widest">
+                            DETAILS
+                            ↓
+                        </span>
+                    </button>
+
+                    <div id="entrepreneurship" class="accordion-content">
+                        <div class="p-8 border-t border-white/5 bg-white/[0.01]">
+
+                            <div class="mb-8">
+                                <h3 class="text-amber-300 text-[10px] font-bold tracking-[0.3em] uppercase mb-3 opacity-50">
+                                    Core Concept
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed font-light italic">
+                                    تنمية الفكر الإبداعي وروح المبادرة، وتحويل الأفكار التقنية إلى مشروعات ناجحة ومؤثرة
+                                    في المجتمع.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-6 border-t border-white/5">
+
+                                <div>
+                                    <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                        Syllabus Topics
+                                    </h4>
+                                    <ul class="text-sm text-gray-400 space-y-3">
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-amber-500 rounded-full"></span>
+                                            التفكير الريادي.
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-amber-500 rounded-full"></span>
+                                            إدارة المشروعات الصغيرة.
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-amber-500 rounded-full"></span>
+                                            دراسة السوق، استراتيجيات الابتكار.
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <span class="w-1 h-1 bg-amber-500 rounded-full"></span>
+                                            واتخاذ القرارات التجارية.
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="space-y-8">
+                                    <div>
+                                        <h4 class="text-white/40 text-[9px] uppercase tracking-widest mb-4">
+                                            Acquired
+                                            Skills
+                                        </h4>
+                                        <p class="text-sm text-gray-300 font-light">
+                                            تعزيز مهارات القيادة والعمل الجماعي، وإعداد خريج قادر على صناعة فرص عمل خاصة
+                                            به.
+                                        </p>
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    </div>
+    <button id="backToTop" onclick="scrollToTop()"
+            style="display: none; position: fixed; bottom: 32px; right: 32px; z-index: 50; padding: 12px; border-radius: 9999px; background-color: rgba(79, 70, 229, 0.2); color: white; border: none; cursor: pointer; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);">
+        <svg xmlns="http://www.w3.org/2000/svg" style="height: 24px; width: 24px;" fill="none" viewBox="0 0 24 24"
+             stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+        </svg>
+    </button>
+
+    <script>
+        function switchTerm(term) {
+        const b1 = document.getElementById('btn1'), b2 = document.getElementById('btn2');
+        const c1 = document.getElementById('term1-content'), c2 = document.getElementById('term2-content');
+
+        if (term === 1) {
+        b1.classList.add('tab-active'); b2.classList.remove('tab-active');
+        c1.classList.remove('hidden'); c2.classList.add('hidden');
+        } else {
+        b2.classList.add('tab-active'); b1.classList.remove('tab-active');
+        c2.classList.remove('hidden'); c1.classList.add('hidden');
+        }
+        }
+
+        function toggleCard(id) {
+        const card = document.getElementById(id);
+        const icon = document.getElementById('icon-' + id);
+
+        // الفتح والقفل باستخدام الكلاس اللي إنتِ معرفاه في الـ CSS
+        card.classList.toggle('open');
+
+        // تغيير شكل السهم/النص بهدوء
+        if (card.classList.contains('open')) {
+        icon.innerText = 'CLOSE ↑';
+        icon.style.opacity = '1';
+        } else {
+        icon.innerText = 'DETAILS ↓';
+        icon.style.opacity = '0.5';
+        }
+        }
+
+        const btn = document.getElementById("backToTop");
+
+        window.onscroll = function () {
+        // لو نزلتي أكتر من 300 بكسل
+        if (window.scrollY > 300) {
+        btn.style.display = "block"; // يظهر فوراً
+        } else {
+        btn.style.display = "none";  // يختفي فوراً
+        }
+        };
+
+        function scrollToTop() {
+        window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+        });
+        }
+    </script>
+
+    <div class="btn-back-wrapper">
+        <a href="home.html" class="btn-back" title="Back to Home">
+            &nbsp;Back to Home
+        </a>
+    </div>
+</body>
+
+</html>

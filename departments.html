@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Departments</title>
+    <style>
+      /* --- الإعدادات العامة للصفحة --- */
+body {
+    background-color: #031231; 
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; /* إضافة خطوط احتياطية */
+    color: white;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    color: #f1c40f;
+    margin-top: 40px;
+    margin-bottom: 50px;
+    text-transform: uppercase;
+    font-size: 32px;
+    letter-spacing: 2px; /* تباعد بسيط بين الحروف لشكل أفخم */
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+}
+
+/* --- الحاوية (Container) --- */
+.container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    gap: 20px; 
+    max-width: 1300px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    flex-wrap: wrap; /* لجعل الكروت تنزل تحت بعضها في الشاشات الصغيرة */
+}
+
+/* --- تنسيق الرابط (يجعل الكارت كله يضغط) --- */
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+/* --- الكارت المطور (Modern Card) --- */
+.card {
+    background: rgba(255, 255, 255, 0.03); /* تأثير زجاجي شفاف */
+    backdrop-filter: blur(10px); /* تغبيش خلف الكارت */
+    border-radius: 20px; /* زوايا أكثر انسيابية */
+    width: 260px;
+    height: 100%;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1); /* إطار نحيف جداً */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* حركة ارتدادية ناعمة */
+}
+
+/* --- تأثير الـ Hover على الكارت --- */
+.card-link:hover .card {
+    transform: translateY(-15px);
+    border: 1px solid rgba(241, 196, 15, 0.5); /* توهج أصفر خفيف للإطار */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 15px rgba(241, 196, 15, 0.2);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    transition: 0.5s ease;
+}
+
+.card-link:hover img {
+    transform: scale(1.1); /* زووم بسيط للصورة عند الوقوف عليها */
+    filter: brightness(0.8);
+}
+
+.card-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.card h3 {
+    color: #f1c40f;
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+/* --- الزر الذي يظهر عند الـ Hover --- */
+.hover-btn {
+    display: inline-block;
+    background-color: #f1c40f;
+    color: #0c2d52;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    opacity: 0; /* مخفي افتراضياً */
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+.card-link:hover .hover-btn {
+    opacity: 1; /* يظهر عند الـ Hover */
+    transform: translateY(0);
+}
+
+/* --- زر العودة (Back Button) --- */
+.back-btn-container {
+    margin-top: 50px;
+}
+
+.back-btn {
+    background-color: transparent;
+    color: #f1c40f;
+    border: 2px solid #f1c40f;
+    text-decoration: none;
+    padding: 12px 40px;
+    border-radius: 50px;
+    font-weight: bold;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background-color: #f1c40f;
+    color: #142a57;
+    box-shadow: 0 0 20px rgba(241, 196, 15, 0.4);
+}
+    </style>
+</head>
+<body>
+
+    <h1>College Departments</h1>
+
+    <div class="container">
+        
+ <a href="years.html" class="card-link">
+    <div class="card">
+        <img src="cs logo.jpeg" alt="Computer Science">
+        <div class="card-content">
+            <h3>Computer Science</h3>
+            <span class="hover-btn">Continue</span> 
+        </div>
+    </div>
+</a>
+    
+         <a href="years.html" class="card-link">
+    <div class="card">
+        <img src="AI logo.jpeg" alt="Artificial Intelligence">
+        <div class="card-content">
+            <h3>Artificial Intelligence</h3>
+            <span class="hover-btn">Continue</span> 
+        </div>
+    </div>
+</a>
+
+        <a href="years.html" class="card-link">
+    <div class="card">
+        <img src="ds logo.jpeg" alt="Data Science">
+        <div class="card-content">
+            <h3>Data Science</h3>
+            <span class="hover-btn">Continue</span> 
+        </div>
+    </div>
+</a>
+
+        <a href="years.html" class="card-link">
+    <div class="card">
+        <img src="cyber logo.jpeg" alt="Cyber Security">
+        <div class="card-content">
+            <h3>Cyber Security</h3>
+            <span class="hover-btn">Continue</span> 
+        </div>
+    </div>
+</a>
+    </div>
+
+    <div class="back-btn-container">
+        <a href="home.html" class="back-btn">Back to Home</a>
+        
+    </div>
+
+</body>
+</html>
