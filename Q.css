@@ -125,6 +125,7 @@ h1 {
 }
 
     .faq-answer.show {
+        max-height: 3000px;
         opacity: 1;
         padding: 25px;
     }

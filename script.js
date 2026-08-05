@@ -5,13 +5,7 @@ buttons.forEach(btn => {
 
     let answer = this.parentElement.nextElementSibling;
 
-    if (answer.style.maxHeight) {
-      answer.style.maxHeight = null;
-      answer.classList.remove("show");
-    } else {
-      answer.classList.add("show");
-      answer.style.maxHeight = answer.scrollHeight + "px";
-    }
+      answer.classList.toggle("show");
 
     this.classList.toggle("active");
 
